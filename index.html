@@ -3,1242 +3,856 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Edson Junior - Software Engineer</title>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <title>Edson Junior · Senior Software Engineer</title>
+    <meta name="description" content="Edson Junior — Engenheiro de Software Sênior com 6+ anos de experiência em Java, microsserviços, arquiteturas orientadas a eventos e cloud.">
+    <meta property="og:title" content="Edson Junior · Senior Software Engineer">
+    <meta property="og:description" content="Java · Spring Boot · Quarkus · Microservices · Kubernetes · Cloud">
+    <meta property="og:image" content="assets/profile.jpg">
+    <meta name="theme-color" content="#0b0f14">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230b0f14'/><text x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-family='monospace' font-size='30' font-weight='700' fill='%232dd4bf'>EJ</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
         :root {
-            --primary-color: #2563eb;
-            --secondary-color: #1e40af;
-            --accent-color: #3b82f6;
-            --text-dark: #1f2937;
-            --text-light: #6b7280;
-            --bg-light: #f8fafc;
-            --white: #ffffff;
-            --gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            --shadow: 0 10px 25px rgba(0,0,0,0.1);
-            --shadow-hover: 0 20px 40px rgba(0,0,0,0.15);
+            --bg: #0b0f14;
+            --bg-2: #10161d;
+            --surface: #141b23;
+            --surface-2: #1a232d;
+            --border: #232e3a;
+            --text: #e6edf3;
+            --muted: #8b98a7;
+            --dim: #5d6b7a;
+            --accent: #2dd4bf;
+            --accent-2: #5eead4;
+            --accent-soft: rgba(45, 212, 191, 0.12);
+            --warm: #f5b971;
+            --radius: 14px;
+            --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            --sans: 'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
         }
 
+        html { scroll-behavior: smooth; scroll-padding-top: 80px; overflow-x: clip; }
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            line-height: 1.6;
-            color: var(--text-dark);
+            font-family: var(--sans);
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.65;
             overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
         }
-
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 20px;
+        body::before {
+            content: '';
+            position: fixed; inset: 0;
+            background-image:
+                linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+            background-size: 48px 48px;
+            mask-image: radial-gradient(ellipse at 50% 0%, #000 0%, transparent 70%);
+            -webkit-mask-image: radial-gradient(ellipse at 50% 0%, #000 0%, transparent 70%);
+            pointer-events: none;
+            z-index: 0;
         }
+        a { color: inherit; text-decoration: none; }
+        img { display: block; max-width: 100%; }
+        ::selection { background: var(--accent); color: var(--bg); }
 
+        .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 1; }
+        .mono { font-family: var(--mono); }
+
+        /* ---------- NAV ---------- */
         .navbar {
-            position: fixed;
-            top: 0;
-            width: 100%;
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(10px);
-            z-index: 1000;
-            padding: 1rem 0;
-            transition: all 0.3s ease;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            position: fixed; top: 0; left: 0; right: 0;
+            z-index: 100;
+            transition: background .3s, border-color .3s, backdrop-filter .3s;
+            border-bottom: 1px solid transparent;
         }
-
-        .nav-container {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
+        .navbar.scrolled {
+            background: rgba(11, 15, 20, 0.82);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom-color: var(--border);
         }
-
-        .logo {
-            font-size: 1.5rem;
-            font-weight: 700;
-            background: var(--gradient);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .nav-links {
-            display: flex;
-            list-style: none;
-            gap: 2rem;
-            align-items: center;
-        }
-
+        .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+        .logo { font-family: var(--mono); font-weight: 700; font-size: 1.05rem; letter-spacing: -0.02em; }
+        .logo span { color: var(--accent); }
+        .nav-links { display: flex; align-items: center; gap: 2rem; list-style: none; }
         .nav-links a {
-            text-decoration: none;
-            color: var(--text-dark);
-            font-weight: 500;
-            transition: color 0.3s ease;
-            position: relative;
+            font-size: 0.92rem; color: var(--muted); transition: color .2s;
+        }
+        .nav-links a:hover, .nav-links a.active { color: var(--text); }
+        .nav-links a .idx { font-family: var(--mono); color: var(--accent); font-size: 0.78rem; margin-right: 4px; }
+        .lang-btn {
+            font-family: var(--mono); font-size: 0.8rem; font-weight: 500;
+            background: transparent; color: var(--text);
+            border: 1px solid var(--border); border-radius: 8px;
+            padding: 6px 12px; cursor: pointer; transition: border-color .2s, color .2s;
+            display: inline-flex; align-items: center; gap: 6px;
+        }
+        .lang-btn:hover { border-color: var(--accent); color: var(--accent); }
+        .menu-toggle {
+            display: none; background: none; border: 1px solid var(--border); border-radius: 8px;
+            color: var(--text); width: 40px; height: 40px; font-size: 1.1rem; cursor: pointer;
         }
 
-        .nav-links a:hover {
-            color: var(--primary-color);
+        /* ---------- HERO ---------- */
+        .hero { min-height: 100vh; display: flex; align-items: center; padding: 110px 0 70px; position: relative; }
+        .hero::after {
+            content: ''; position: absolute; width: 620px; height: 620px; right: 0; top: 8%;
+            background: radial-gradient(circle, rgba(45,212,191,0.16) 0%, transparent 65%);
+            filter: blur(20px); pointer-events: none; z-index: 0;
         }
-
-        .nav-links a::after {
-            content: '';
-            position: absolute;
-            bottom: -5px;
-            left: 0;
-            width: 0;
-            height: 2px;
-            background: var(--gradient);
-            transition: width 0.3s ease;
+        .hero-grid { width: 100%; display: grid; grid-template-columns: 1.25fr 0.85fr; gap: 4rem; align-items: center; }
+        .eyebrow {
+            display: inline-flex; align-items: center; gap: 10px;
+            font-family: var(--mono); font-size: 0.82rem; color: var(--accent);
+            background: var(--accent-soft); border: 1px solid rgba(45,212,191,0.25);
+            padding: 6px 14px; border-radius: 999px; margin-bottom: 1.6rem;
         }
-
-        .nav-links a:hover::after {
-            width: 100%;
+        .pulse { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); position: relative; }
+        .pulse::after {
+            content: ''; position: absolute; inset: -4px; border-radius: 50%;
+            border: 2px solid var(--accent); animation: pulse 2s infinite; opacity: 0;
         }
+        @keyframes pulse { 0% { transform: scale(.6); opacity: .8; } 100% { transform: scale(1.6); opacity: 0; } }
 
-        .language-switcher {
-            background: var(--gradient);
-            color: white;
-            border: none;
-            padding: 0.5rem 1rem;
-            border-radius: 25px;
-            cursor: pointer;
-            font-weight: 600;
-            font-size: 0.9rem;
-            transition: all 0.3s ease;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
+        .hero h1 {
+            font-size: clamp(2.8rem, 6.5vw, 4.8rem);
+            line-height: 1.02; font-weight: 700; letter-spacing: -0.035em;
+            margin-bottom: 1.2rem;
         }
-
-        .language-switcher:hover {
-            transform: translateY(-2px);
-            box-shadow: var(--shadow);
+        .hero h1 .accent { color: var(--accent); }
+        .hero .role {
+            font-family: var(--mono); font-size: 1rem; color: var(--muted); margin-bottom: 1.5rem;
+            min-height: 1.6em;
         }
+        .hero .role .typed { color: var(--text); }
+        .hero .role .caret { display: inline-block; width: 9px; height: 1.1em; background: var(--accent); vertical-align: -3px; margin-left: 2px; animation: blink 1s steps(1) infinite; }
+        @keyframes blink { 50% { opacity: 0; } }
+        .hero .lead { font-size: 1.12rem; color: var(--muted); max-width: 560px; margin-bottom: 2.2rem; }
+        .hero .lead strong { color: var(--text); font-weight: 500; }
 
-        .hero {
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .hero::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><polygon fill="rgba(255,255,255,0.05)" points="0,1000 1000,0 1000,1000"/></svg>');
-            background-size: cover;
-        }
-
-        .hero-content {
-            position: relative;
-            z-index: 2;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 4rem;
-            align-items: center;
-        }
-
-        .hero-text h1 {
-            font-size: 3.5rem;
-            font-weight: 700;
-            line-height: 1.2;
-            margin-bottom: 1rem;
-            opacity: 0;
-            animation: slideInLeft 1s ease 0.2s forwards;
-        }
-
-        .hero-text .subtitle {
-            font-size: 1.2rem;
-            margin-bottom: 2rem;
-            opacity: 0.9;
-            opacity: 0;
-            animation: slideInLeft 1s ease 0.4s forwards;
-        }
-
-        .hero-text p {
-            font-size: 1.1rem;
-            margin-bottom: 2rem;
-            opacity: 0.8;
-            opacity: 0;
-            animation: slideInLeft 1s ease 0.6s forwards;
-        }
-
-        .cta-buttons {
-            display: flex;
-            gap: 1rem;
-            opacity: 0;
-            animation: slideInLeft 1s ease 0.8s forwards;
-        }
-
+        .cta { display: flex; flex-wrap: wrap; gap: 12px; }
         .btn {
-            padding: 12px 30px;
-            border: none;
-            border-radius: 50px;
-            font-weight: 600;
-            text-decoration: none;
-            transition: all 0.3s ease;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
+            display: inline-flex; align-items: center; gap: 10px;
+            padding: 13px 22px; border-radius: 10px; font-weight: 600; font-size: 0.95rem;
+            transition: transform .2s, background .2s, border-color .2s, color .2s;
+            border: 1px solid transparent; cursor: pointer;
         }
+        .btn-primary { background: var(--accent); color: #04211d; }
+        .btn-primary:hover { background: var(--accent-2); transform: translateY(-2px); }
+        .btn-ghost { border-color: var(--border); color: var(--text); background: rgba(255,255,255,0.02); }
+        .btn-ghost:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
 
-        .btn-primary {
-            background: white;
-            color: var(--primary-color);
+        .hero-meta { display: flex; flex-wrap: wrap; gap: 1.4rem; margin-top: 2.4rem; font-size: 0.88rem; color: var(--dim); }
+        .hero-meta span { display: inline-flex; align-items: center; gap: 8px; }
+        .hero-meta i { color: var(--accent); }
+
+        .photo-wrap { position: relative; justify-self: center; width: 100%; max-width: 360px; z-index: 1; }
+        .photo-frame {
+            position: relative; border-radius: 22px; overflow: hidden;
+            border: 1px solid var(--border); aspect-ratio: 4 / 5;
+            box-shadow: 0 30px 80px -20px rgba(0,0,0,0.7);
         }
-
-        .btn-primary:hover {
-            transform: translateY(-2px);
-            box-shadow: var(--shadow-hover);
+        .photo-frame img { width: 100%; height: 100%; object-fit: cover; filter: saturate(0.95) contrast(1.03); }
+        .photo-frame::after {
+            content: ''; position: absolute; inset: 0;
+            background: linear-gradient(180deg, transparent 55%, rgba(11,15,20,0.75) 100%);
         }
-
-        .btn-secondary {
-            background: transparent;
-            color: white;
-            border: 2px solid white;
+        .photo-wrap::before {
+            content: ''; position: absolute; inset: 18px -18px -18px 18px;
+            border: 1px solid rgba(45,212,191,0.4); border-radius: 22px; z-index: -1;
         }
-
-        .btn-secondary:hover {
-            background: white;
-            color: var(--primary-color);
+        .photo-caption {
+            position: absolute; left: 18px; right: 18px; bottom: 16px; z-index: 2;
+            font-family: var(--mono); font-size: 0.78rem; color: var(--text);
+            display: flex; justify-content: space-between; align-items: center;
         }
-
-        .hero-image {
-            text-align: center;
-            opacity: 0;
-            animation: slideInRight 1s ease 0.5s forwards;
+        .photo-caption .tag { color: var(--accent); }
+        .float-chip {
+            position: absolute; z-index: 3;
+            background: rgba(20,27,35,0.92); backdrop-filter: blur(8px);
+            border: 1px solid var(--border); border-radius: 12px;
+            padding: 10px 14px; font-family: var(--mono); font-size: 0.78rem;
+            box-shadow: 0 12px 30px -10px rgba(0,0,0,0.6);
+            animation: floaty 6s ease-in-out infinite;
         }
+        .float-chip b { color: var(--accent); font-weight: 700; }
+        .chip-1 { top: 26px; left: -48px; }
+        .chip-2 { bottom: 70px; right: -44px; animation-delay: -3s; }
+        @keyframes floaty { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
 
-        .profile-card {
-            background: rgba(255, 255, 255, 0.1);
-            backdrop-filter: blur(10px);
-            padding: 2rem;
-            border-radius: 20px;
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            text-align: center;
+        /* ---------- STATS ---------- */
+        .stats {
+            display: grid; grid-template-columns: repeat(4, 1fr);
+            border: 1px solid var(--border); border-radius: var(--radius);
+            background: var(--bg-2); overflow: hidden;
         }
+        .stat { padding: 1.8rem 1.6rem; border-right: 1px solid var(--border); }
+        .stat:last-child { border-right: none; }
+        .stat-num { font-size: 2.4rem; font-weight: 700; letter-spacing: -0.03em; line-height: 1; }
+        .stat-num .unit { color: var(--accent); }
+        .stat-label { color: var(--muted); font-size: 0.9rem; margin-top: 0.6rem; }
 
-        .profile-pic {
-            width: 150px;
-            height: 150px;
-            border-radius: 50%;
-            background: rgba(255, 255, 255, 0.2);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0 auto 1rem;
-            font-size: 4rem;
+        /* ---------- SECTIONS ---------- */
+        .section { padding: 110px 0; position: relative; }
+        .section-head { margin-bottom: 3.2rem; max-width: 640px; }
+        .section-kicker { font-family: var(--mono); font-size: 0.85rem; color: var(--accent); margin-bottom: 0.6rem; }
+        .section-title { font-size: clamp(2rem, 4vw, 2.8rem); font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; }
+        .section-sub { color: var(--muted); margin-top: 1rem; font-size: 1.05rem; }
+
+        /* about */
+        .about-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 3.5rem; align-items: start; }
+        .about-text p { color: var(--muted); margin-bottom: 1.2rem; font-size: 1.05rem; }
+        .about-text p strong { color: var(--text); font-weight: 500; }
+        .info-card {
+            background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+            padding: 1.6rem;
         }
+        .info-row { display: flex; gap: 14px; padding: 1rem 0; border-bottom: 1px dashed var(--border); }
+        .info-row:first-child { padding-top: 0; }
+        .info-row:last-child { border-bottom: none; padding-bottom: 0; }
+        .info-row i { color: var(--accent); width: 20px; margin-top: 4px; text-align: center; }
+        .info-row .k { font-family: var(--mono); font-size: 0.75rem; color: var(--dim); text-transform: uppercase; letter-spacing: 0.06em; }
+        .info-row .v { font-size: 0.98rem; }
+        .info-row .v small { color: var(--muted); font-size: 0.85rem; display: block; }
 
-        .social-links {
-            display: flex;
-            justify-content: center;
-            gap: 1rem;
-            margin-top: 1rem;
+        /* skills */
+        .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 18px; }
+        .skill-card {
+            background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+            padding: 1.6rem; transition: border-color .25s, transform .25s;
         }
-
-        .social-links a {
-            color: white;
-            font-size: 1.5rem;
-            transition: transform 0.3s ease;
+        .skill-card:hover { border-color: rgba(45,212,191,0.45); transform: translateY(-3px); }
+        .skill-card.featured, .skill-card.wide { grid-column: span 2; }
+        .skill-card.featured { background: linear-gradient(135deg, rgba(45,212,191,0.08), transparent 60%), var(--surface); }
+        .skill-card h3 { display: flex; align-items: center; gap: 12px; font-size: 1.08rem; font-weight: 600; margin-bottom: 1.1rem; }
+        .skill-card h3 .ico {
+            width: 36px; height: 36px; border-radius: 9px; display: grid; place-items: center;
+            background: var(--accent-soft); color: var(--accent); font-size: 0.95rem;
         }
-
-        .social-links a:hover {
-            transform: translateY(-3px);
+        .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+        .tag {
+            font-family: var(--mono); font-size: 0.8rem;
+            padding: 5px 11px; border-radius: 7px;
+            background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
         }
+        .tag.hl { border-color: rgba(45,212,191,0.4); color: var(--accent-2); }
 
-        .section {
-            padding: 80px 0;
-        }
-
-        .section-title {
-            text-align: center;
-            font-size: 2.5rem;
-            font-weight: 700;
-            margin-bottom: 3rem;
-            background: var(--gradient);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .contact .section-title {
-            background: none !important;
-            -webkit-background-clip: unset !important;
-            -webkit-text-fill-color: white !important;
-            background-clip: unset !important;
-            color: white !important;
-        }
-
-        .about {
-            background: var(--bg-light);
-        }
-
-        .about-content {
-            display: grid;
-            grid-template-columns: 1fr 2fr;
-            gap: 4rem;
-            align-items: center;
-        }
-
-        .about-stats {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 2rem;
-        }
-
-        .stat-card {
-            background: white;
-            padding: 2rem;
-            border-radius: 15px;
-            text-align: center;
-            box-shadow: var(--shadow);
-            transition: transform 0.3s ease;
-        }
-
-        .stat-card:hover {
-            transform: translateY(-5px);
-        }
-
-        .stat-number {
-            font-size: 2.5rem;
-            font-weight: 700;
-            color: var(--primary-color);
-            display: block;
-        }
-
-        .stat-label {
-            color: var(--text-light);
-            font-weight: 500;
-        }
-
-        .skills-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-        }
-
-        .skill-category {
-            background: white;
-            padding: 2rem;
-            border-radius: 15px;
-            box-shadow: var(--shadow);
-            transition: transform 0.3s ease;
-        }
-
-        .skill-category:hover {
-            transform: translateY(-5px);
-        }
-
-        .skill-category h3 {
-            color: var(--primary-color);
-            margin-bottom: 1rem;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        .skill-tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-        }
-
-        .skill-tag {
-            background: var(--bg-light);
-            color: var(--text-dark);
-            padding: 0.5rem 1rem;
-            border-radius: 25px;
-            font-size: 0.9rem;
-            font-weight: 500;
-        }
-
-        .experience {
-            background: var(--bg-light);
-        }
-
-        .timeline {
-            position: relative;
-            max-width: 800px;
-            margin: 0 auto;
-        }
-
+        /* experience */
+        .timeline { position: relative; padding-left: 34px; }
         .timeline::before {
-            content: '';
-            position: absolute;
-            left: 50%;
-            top: 0;
-            bottom: 0;
-            width: 2px;
-            background: var(--gradient);
-            transform: translateX(-50%);
+            content: ''; position: absolute; left: 7px; top: 10px; bottom: 10px; width: 2px;
+            background: linear-gradient(180deg, var(--accent) 0%, var(--border) 35%, var(--border) 100%);
         }
-
-        .timeline-item {
-            position: relative;
-            margin: 2rem 0;
-            opacity: 0;
-            animation: fadeInUp 0.6s ease forwards;
+        .job { position: relative; padding-bottom: 2.6rem; }
+        .job:last-child { padding-bottom: 0; }
+        .job::before {
+            content: ''; position: absolute; left: -34px; top: 8px;
+            width: 16px; height: 16px; border-radius: 50%;
+            background: var(--bg); border: 2px solid var(--dim);
         }
-
-        .timeline-item:nth-child(odd) {
-            padding-right: 50%;
-            text-align: right;
+        .job.current::before { border-color: var(--accent); background: var(--accent); box-shadow: 0 0 0 5px var(--accent-soft); }
+        .job-card {
+            background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+            padding: 1.7rem 1.8rem; transition: border-color .25s;
         }
-
-        .timeline-item:nth-child(even) {
-            padding-left: 50%;
-            text-align: left;
-        }
-
-        .timeline-content {
-            background: white;
-            padding: 2rem;
-            border-radius: 15px;
-            box-shadow: var(--shadow);
-            position: relative;
-        }
-
-        .timeline-item::before {
-            content: '';
-            position: absolute;
-            top: 30px;
-            left: 50%;
-            width: 15px;
-            height: 15px;
-            background: var(--primary-color);
-            border-radius: 50%;
-            transform: translateX(-50%);
-            z-index: 1;
-        }
-
-        .job-title {
-            color: var(--primary-color);
-            font-weight: 700;
-            font-size: 1.2rem;
-        }
-
-        .company {
-            color: var(--text-light);
-            font-weight: 500;
-        }
-
+        .job-card:hover { border-color: rgba(45,212,191,0.35); }
+        .job-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; flex-wrap: wrap; margin-bottom: 1rem; }
+        .job-role { font-size: 1.2rem; font-weight: 600; letter-spacing: -0.01em; }
+        .job-company { color: var(--accent); font-weight: 500; }
+        .job-company .loc { color: var(--dim); font-weight: 400; font-size: 0.9rem; }
         .job-period {
-            color: var(--text-light);
-            font-size: 0.9rem;
-            margin-bottom: 1rem;
+            font-family: var(--mono); font-size: 0.78rem; color: var(--muted);
+            border: 1px solid var(--border); border-radius: 999px; padding: 4px 12px; white-space: nowrap;
+        }
+        .job-period.now { color: var(--accent); border-color: rgba(45,212,191,0.4); background: var(--accent-soft); }
+        .job ul { list-style: none; display: grid; gap: 0.55rem; }
+        .job li { position: relative; padding-left: 1.4rem; color: var(--muted); font-size: 0.98rem; }
+        .job li::before { content: '▹'; position: absolute; left: 0; color: var(--accent); }
+        .job li strong { color: var(--text); font-weight: 500; }
+        .job .tags { margin-top: 1.2rem; }
+        .job .tags .tag { font-size: 0.74rem; padding: 3px 9px; }
+        .group-label {
+            font-family: var(--mono); font-size: 0.78rem; color: var(--dim);
+            margin: 0 0 1rem; text-transform: uppercase; letter-spacing: 0.08em;
         }
 
-        .job-description {
-            margin-top: 1rem;
-        }
+        /* education */
+        .edu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+        .edu-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.7rem; }
+        .edu-card .k { font-family: var(--mono); font-size: 0.78rem; color: var(--accent); margin-bottom: 0.7rem; }
+        .edu-card h3 { font-size: 1.15rem; font-weight: 600; margin-bottom: 0.3rem; }
+        .edu-card p { color: var(--muted); font-size: 0.95rem; }
+        .lang-row { display: flex; justify-content: space-between; align-items: center; padding: 0.7rem 0; border-bottom: 1px dashed var(--border); }
+        .lang-row:last-child { border-bottom: none; }
+        .lang-row .lvl { font-family: var(--mono); font-size: 0.8rem; color: var(--accent); }
+        .bar { height: 4px; background: var(--surface-2); border-radius: 4px; margin-top: 6px; overflow: hidden; width: 140px; }
+        .bar span { display: block; height: 100%; background: var(--accent); border-radius: 4px; }
 
-        .achievement {
-            margin: 0.5rem 0;
-            padding-left: 1rem;
-            border-left: 3px solid var(--accent-color);
+        /* contact */
+        .contact-box {
+            border: 1px solid var(--border); border-radius: 22px;
+            background:
+                radial-gradient(ellipse at 100% 0%, rgba(45,212,191,0.14), transparent 55%),
+                var(--bg-2);
+            padding: clamp(2rem, 5vw, 3.6rem);
+            display: grid; grid-template-columns: 1.1fr 1fr; gap: 3rem; align-items: center;
         }
-
-        .contact {
-            background: var(--gradient);
-            color: white;
+        .contact-box h2 { font-size: clamp(2rem, 4vw, 2.8rem); font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; margin-bottom: 1rem; }
+        .contact-box p { color: var(--muted); font-size: 1.05rem; margin-bottom: 1.8rem; }
+        .contact-list { display: grid; gap: 10px; }
+        .contact-link {
+            display: flex; align-items: center; gap: 14px;
+            padding: 14px 16px; border-radius: 12px;
+            background: var(--surface); border: 1px solid var(--border);
+            transition: border-color .2s, transform .2s;
         }
+        .contact-link:hover { border-color: var(--accent); transform: translateX(4px); }
+        .contact-link i.lead-ico { width: 38px; height: 38px; border-radius: 10px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); }
+        .contact-link .k { font-family: var(--mono); font-size: 0.72rem; color: var(--dim); text-transform: uppercase; letter-spacing: 0.06em; }
+        .contact-link .v { font-size: 0.95rem; word-break: break-all; }
+        .contact-link .arrow { margin-left: auto; color: var(--dim); font-size: 0.85rem; }
 
-        .contact .section-title {
-            color: white !important;
+        footer { padding: 40px 0 50px; color: var(--dim); font-size: 0.85rem; font-family: var(--mono); }
+        footer .container { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+        footer a:hover { color: var(--accent); }
+
+        /* reveal */
+        .js .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+        .js .reveal.in { opacity: 1; transform: none; }
+
+        /* ---------- RESPONSIVE ---------- */
+        @media (max-width: 960px) {
+            .hero-grid { grid-template-columns: 1fr; gap: 3.5rem; }
+            .photo-wrap { max-width: 300px; order: -1; }
+            .chip-1 { left: -24px; } .chip-2 { right: -20px; }
+            .about-grid, .contact-box, .edu-grid { grid-template-columns: 1fr; }
+            .stats { grid-template-columns: repeat(2, 1fr); }
+            .stat:nth-child(2) { border-right: none; }
+            .stat:nth-child(-n+2) { border-bottom: 1px solid var(--border); }
+            .skill-card.featured, .skill-card.wide { grid-column: auto; }
         }
-
-        .contact-content {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 4rem;
-            align-items: center;
-        }
-
-        .contact-info {
-            display: flex;
-            flex-direction: column;
-            gap: 2rem;
-        }
-
-        .contact-item {
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-        }
-
-        .contact-item i {
-            font-size: 1.5rem;
-            width: 40px;
-        }
-
-        .contact-form {
-            background: rgba(255, 255, 255, 0.1);
-            backdrop-filter: blur(10px);
-            padding: 2rem;
-            border-radius: 20px;
-            border: 1px solid rgba(255, 255, 255, 0.2);
-        }
-
-        .form-group {
-            margin-bottom: 1.5rem;
-        }
-
-        .form-group input,
-        .form-group textarea {
-            width: 100%;
-            padding: 1rem;
-            border: none;
-            border-radius: 10px;
-            background: rgba(255, 255, 255, 0.9);
-            font-size: 1rem;
-        }
-
-        .form-group textarea {
-            height: 120px;
-            resize: vertical;
-        }
-
-        .scroll-indicator {
-            position: absolute;
-            bottom: 30px;
-            left: 50%;
-            transform: translateX(-50%);
-            color: white;
-            animation: bounce 2s infinite;
-        }
-
-        @keyframes slideInLeft {
-            from {
-                opacity: 0;
-                transform: translateX(-50px);
-            }
-            to {
-                opacity: 1;
-                transform: translateX(0);
-            }
-        }
-
-        @keyframes slideInRight {
-            from {
-                opacity: 0;
-                transform: translateX(50px);
-            }
-            to {
-                opacity: 1;
-                transform: translateX(0);
-            }
-        }
-
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        @keyframes bounce {
-            0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
-            40% { transform: translateX(-50%) translateY(-10px); }
-            60% { transform: translateX(-50%) translateY(-5px); }
-        }
-
-        @media (max-width: 768px) {
+        @media (max-width: 760px) {
+            .menu-toggle { display: grid; place-items: center; }
             .nav-links {
-                flex-direction: column;
-                gap: 1rem;
+                position: absolute; top: 68px; left: 0; right: 0;
+                flex-direction: column; align-items: flex-start; gap: 0;
+                background: rgba(11,15,20,0.97); border-bottom: 1px solid var(--border);
+                padding: 0.5rem 24px 1.2rem;
+                transform: translateY(-10px); opacity: 0; visibility: hidden;
+                transition: all .25s ease;
             }
-
-            .hero-content {
-                grid-template-columns: 1fr;
-                text-align: center;
-            }
-
-            .hero-text h1 {
-                font-size: 2.5rem;
-            }
-
-            .about-content {
-                grid-template-columns: 1fr;
-            }
-
-            .timeline::before {
-                left: 20px;
-            }
-
-            .timeline-item {
-                padding-left: 60px !important;
-                padding-right: 0 !important;
-                text-align: left !important;
-            }
-
-            .timeline-item::before {
-                left: 20px !important;
-                transform: none !important;
-            }
-
-            .contact-content {
-                grid-template-columns: 1fr;
-            }
-
-            .section-title {
-                font-size: 2rem;
-            }
-
-            .cta-buttons {
-                flex-direction: column;
-                align-items: center;
-            }
+            .nav-links.open { transform: none; opacity: 1; visibility: visible; }
+            .nav-links li { width: 100%; }
+            .nav-links a { display: block; padding: 0.8rem 0; font-size: 1rem; }
+            .nav-links li:last-child { padding-top: 0.6rem; }
+            .navbar.menu-open { background: rgba(11,15,20,0.97); }
+            .section { padding: 80px 0; }
+            .hero { padding-top: 100px; }
+            .chip-1, .chip-2 { display: none; }
+            .job-card { padding: 1.4rem; }
+            .timeline { padding-left: 26px; }
+            .job::before { left: -26px; width: 14px; height: 14px; }
+            .timeline::before { left: 6px; }
+        }
+        @media (max-width: 480px) {
+            .stats { grid-template-columns: 1fr 1fr; }
+            .stat { padding: 1.3rem 1.1rem; }
+            .stat-num { font-size: 1.9rem; }
+            .btn { width: 100%; justify-content: center; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation: none !important; transition: none !important; }
+            .js .reveal { opacity: 1; transform: none; }
         }
     </style>
+    <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
-<nav class="navbar">
-    <div class="container">
-        <div class="nav-container">
-            <div class="logo">Edson Junior</div>
-            <ul class="nav-links">
-                <li><a href="#home" data-i18n="nav.home">Home</a></li>
-                <li><a href="#about" data-i18n="nav.about">Sobre</a></li>
-                <li><a href="#skills" data-i18n="nav.skills">Skills</a></li>
-                <li><a href="#experience" data-i18n="nav.experience">Experiência</a></li>
-                <li><a href="#contact" data-i18n="nav.contact">Contato</a></li>
-                <li>
-                    <button class="language-switcher" onclick="toggleLanguage()">
-                        <i class="fas fa-globe"></i>
-                        <span id="langBtn">EN</span>
-                    </button>
-                </li>
-            </ul>
-        </div>
+
+<nav class="navbar" id="navbar">
+    <div class="container nav-inner">
+        <a href="#home" class="logo">edson<span>.</span>jr<span>()</span></a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#about"><span class="idx">01.</span><span data-i18n="nav.about">Sobre</span></a></li>
+            <li><a href="#skills"><span class="idx">02.</span><span data-i18n="nav.skills">Skills</span></a></li>
+            <li><a href="#experience"><span class="idx">03.</span><span data-i18n="nav.experience">Experiência</span></a></li>
+            <li><a href="#education"><span class="idx">04.</span><span data-i18n="nav.education">Formação</span></a></li>
+            <li><a href="#contact"><span class="idx">05.</span><span data-i18n="nav.contact">Contato</span></a></li>
+            <li><button class="lang-btn" id="langBtn" aria-label="Switch language"><i class="fas fa-globe"></i><span id="langLabel">EN</span></button></li>
+        </ul>
+        <button class="menu-toggle" id="menuToggle" aria-label="Menu"><i class="fas fa-bars"></i></button>
     </div>
 </nav>
 
-<section id="home" class="hero">
-    <div class="container">
-        <div class="hero-content">
-            <div class="hero-text">
-                <h1>Edson Junior</h1>
-                <div class="subtitle" data-i18n="hero.subtitle">Software Engineer | Tech Lead | Java & Cloud Specialist</div>
-                <p data-i18n="hero.description">Engenheiro de Software com 5+ anos transformando ideias em soluções escaláveis. Especialista em arquiteturas Java e liderança técnica.</p>
-                <div class="cta-buttons">
-                    <a href="#contact" class="btn btn-primary">
-                        <i class="fas fa-envelope"></i>
-                        <span data-i18n="hero.contactBtn">Entre em Contato</span>
-                    </a>
-                    <a href="https://github.com/edsonnjuniorr" class="btn btn-secondary" target="_blank">
-                        <i class="fab fa-github"></i>
-                        <span data-i18n="hero.githubBtn">Ver GitHub</span>
-                    </a>
-                </div>
+<!-- ================= HERO ================= -->
+<header id="home" class="hero">
+    <div class="container hero-grid">
+        <div>
+            <div class="eyebrow"><span class="pulse"></span><span data-i18n="hero.eyebrow">Senior Systems Analyst @ TOTVS</span></div>
+            <h1>Edson<br>Junior<span class="accent">.</span></h1>
+            <div class="role"><span class="mono">&gt; </span><span class="typed" id="typed">Senior Software Engineer</span><span class="caret"></span></div>
+            <p class="lead" data-i18n="hero.lead">Engenheiro de Software com <strong>6+ anos</strong> construindo sistemas backend escaláveis. Especialista no ecossistema <strong>Java</strong>, microsserviços orientados a eventos e arquiteturas <strong>cloud-native</strong>.</p>
+            <div class="cta">
+                <a href="#contact" class="btn btn-primary"><i class="fas fa-paper-plane"></i><span data-i18n="hero.cta1">Vamos conversar</span></a>
+                <a href="https://linkedin.com/in/edson-junior-b6998b307" target="_blank" rel="noopener" class="btn btn-ghost"><i class="fab fa-linkedin-in"></i>LinkedIn</a>
+                <a href="https://github.com/edsonnjuniorr" target="_blank" rel="noopener" class="btn btn-ghost"><i class="fab fa-github"></i>GitHub</a>
             </div>
-            <div class="hero-image">
-                <div class="profile-card">
-                    <div class="profile-pic">
-                        <i class="fas fa-user"></i>
-                    </div>
-                    <h3>Software Engineer</h3>
-                    <p>Backend & Full Stack</p>
-                    <div class="social-links">
-                        <a href="https://linkedin.com/in/edson-junior-b6998b307" target="_blank">
-                            <i class="fab fa-linkedin"></i>
-                        </a>
-                        <a href="https://github.com/edsonnjuniorr" target="_blank">
-                            <i class="fab fa-github"></i>
-                        </a>
-                        <a href="mailto:juniornatel10@gmail.com">
-                            <i class="fas fa-envelope"></i>
-                        </a>
-                    </div>
-                </div>
+            <div class="hero-meta">
+                <span><i class="fas fa-location-dot"></i><span data-i18n="hero.location">Joinville, Brasil</span></span>
+                <span><i class="fas fa-passport"></i><span data-i18n="hero.eu">Autorização de trabalho na Europa</span></span>
+                <span><i class="fas fa-language"></i><span data-i18n="hero.english">Inglês avançado</span></span>
             </div>
         </div>
-    </div>
-    <div class="scroll-indicator">
-        <i class="fas fa-chevron-down"></i>
-    </div>
-</section>
 
-<section id="about" class="section about">
-    <div class="container">
-        <h2 class="section-title" data-i18n="about.title">Sobre Mim</h2>
-        <div class="about-content">
-            <div class="about-stats">
-                <div class="stat-card">
-                    <span class="stat-number">5+</span>
-                    <span class="stat-label" data-i18n="about.stats.years">Anos Desenvolvendo</span>
-                </div>
-                <div class="stat-card">
-                    <span class="stat-number">200+</span>
-                    <span class="stat-label" data-i18n="about.stats.projects">Projetos Entregues</span>
-                </div>
-                <div class="stat-card">
-                    <span class="stat-number">12K+</span>
-                    <span class="stat-label" data-i18n="about.stats.lives">Vidas Impactadas</span>
-                </div>
-                <div class="stat-card">
-                    <span class="stat-number">30%</span>
-                    <span class="stat-label" data-i18n="about.stats.improvement">Melhoria UX</span>
-                </div>
+        <div class="photo-wrap">
+            <div class="photo-frame">
+                <img src="assets/profile.jpg" alt="Foto de Edson Junior" width="640" height="800">
+                <div class="photo-caption"><span>Edson Junior</span><span class="tag">~/joinville</span></div>
             </div>
-            <div class="about-text">
-                <h3 data-i18n="about.subtitle">Desenvolvedor apaixonado por tecnologia e inovação</h3>
-                <p data-i18n="about.text1">Sou um Engenheiro de Software orientado a resultados com mais de 5 anos de experiência em desenvolvimento backend e full stack, especializado em soluções baseadas em Java e arquiteturas de sistemas escaláveis.</p>
-                <p data-i18n="about.text2">Reconhecido por liderar projetos de alto impacto, entregar recursos críticos para a missão e melhorar a confiabilidade, desempenho e engajamento do usuário do sistema em diversos setores.</p>
-                <p data-i18n="about.text3">Forte experiência no ecossistema Java (Java 8–17, Spring Boot, Hibernate, JPA), com experiência prática na construção de APIs RESTful, microsserviços e aplicações cloud-native usando Docker e AWS.</p>
+            <div class="float-chip chip-1"><b>Java</b> 17 · 21 · 25</div>
+            <div class="float-chip chip-2">Spring · <b>Quarkus</b> · K8s</div>
+        </div>
+    </div>
+</header>
+
+<!-- ================= STATS ================= -->
+<div class="container reveal">
+    <div class="stats">
+        <div class="stat"><div class="stat-num">6<span class="unit">+</span></div><div class="stat-label" data-i18n="stats.years">anos de experiência</div></div>
+        <div class="stat"><div class="stat-num">200<span class="unit">+</span></div><div class="stat-label" data-i18n="stats.projects">projetos entregues para clientes</div></div>
+        <div class="stat"><div class="stat-num">40<span class="unit">%</span></div><div class="stat-label" data-i18n="stats.storage">redução em custos de armazenamento</div></div>
+        <div class="stat"><div class="stat-num">12K<span class="unit">+</span></div><div class="stat-label" data-i18n="stats.students">alunos impactados com integração LMS</div></div>
+    </div>
+</div>
+
+<!-- ================= ABOUT ================= -->
+<section id="about" class="section">
+    <div class="container">
+        <div class="section-head reveal">
+            <div class="section-kicker">01. <span data-i18n="about.kicker">sobre mim</span></div>
+            <h2 class="section-title" data-i18n="about.title">Código limpo, sistemas que escalam.</h2>
+        </div>
+        <div class="about-grid">
+            <div class="about-text reveal">
+                <p data-i18n="about.p1">Sou Engenheiro de Software orientado a resultados, com mais de 6 anos de experiência em desenvolvimento <strong>backend e full stack</strong>. Hoje, na <strong>TOTVS</strong>, arquiteto e desenvolvo microsserviços orientados a eventos para aplicações enterprise, guiado por <strong>Domain-Driven Design</strong> e Clean Architecture.</p>
+                <p data-i18n="about.p2">Tenho forte domínio do ecossistema Java (Java 8 ao 25, Spring Boot, Quarkus, Hibernate, JPA) e experiência prática com mensageria assíncrona, containers e orquestração em ambientes multi-cloud (<strong>Azure, GCP e AWS</strong>).</p>
+                <p data-i18n="about.p3">Como Tech Lead, liderei mais de 200 projetos, mentorei desenvolvedores e entreguei funcionalidades críticas que reduziram custos e aumentaram a retenção de usuários. Aplico TDD, princípios SOLID e design patterns para manter o código sustentável no longo prazo.</p>
+            </div>
+            <div class="info-card reveal">
+                <div class="info-row"><i class="fas fa-briefcase"></i><div><div class="k" data-i18n="about.now">Atualmente</div><div class="v">Senior Systems Analyst <small>TOTVS · Joinville</small></div></div></div>
+                <div class="info-row"><i class="fas fa-graduation-cap"></i><div><div class="k" data-i18n="about.edu">Formação</div><div class="v" data-i18n="about.eduVal">Engenharia de Software <small>Católica de Santa Catarina</small></div></div></div>
+                <div class="info-row"><i class="fas fa-earth-europe"></i><div><div class="k" data-i18n="about.permit">Autorização de trabalho</div><div class="v" data-i18n="about.permitVal">Polônia, Espanha, Malta, Alemanha, Holanda e Estônia</div></div></div>
+                <div class="info-row"><i class="fas fa-comments"></i><div><div class="k" data-i18n="about.langs">Idiomas</div><div class="v" data-i18n="about.langsVal">Português (nativo) · Inglês (B2–C1)</div></div></div>
             </div>
         </div>
     </div>
 </section>
 
+<!-- ================= SKILLS ================= -->
 <section id="skills" class="section">
     <div class="container">
-        <h2 class="section-title" data-i18n="skills.title">Competências Técnicas</h2>
+        <div class="section-head reveal">
+            <div class="section-kicker">02. <span data-i18n="skills.kicker">stack</span></div>
+            <h2 class="section-title" data-i18n="skills.title">Competências técnicas</h2>
+            <p class="section-sub" data-i18n="skills.sub">As ferramentas e práticas que uso no dia a dia para construir sistemas distribuídos confiáveis.</p>
+        </div>
         <div class="skills-grid">
-            <div class="skill-category">
-                <h3><i class="fas fa-code"></i> <span data-i18n="skills.languages">Linguagens</span></h3>
-                <div class="skill-tags">
-                    <span class="skill-tag">Java</span>
-                    <span class="skill-tag">SQL</span>
-                    <span class="skill-tag">JavaScript</span>
-                    <span class="skill-tag">TypeScript</span>
+            <div class="skill-card featured reveal">
+                <h3><span class="ico"><i class="fab fa-java"></i></span><span data-i18n="skills.backend">Backend & Ecossistema Java</span></h3>
+                <div class="tags">
+                    <span class="tag hl">Java 8–25</span><span class="tag hl">Spring Boot</span><span class="tag hl">Quarkus</span>
+                    <span class="tag">Spring Data</span><span class="tag">Spring Security</span><span class="tag">Hibernate</span><span class="tag">JPA</span>
+                    <span class="tag">Maven</span><span class="tag">Apache Tomcat</span><span class="tag">Node.js</span><span class="tag">Express.js</span><span class="tag">REST APIs</span>
                 </div>
             </div>
-            <div class="skill-category">
-                <h3><i class="fas fa-cogs"></i> <span data-i18n="skills.frameworks">Frameworks & Backend</span></h3>
-                <div class="skill-tags">
-                    <span class="skill-tag">Spring Boot</span>
-                    <span class="skill-tag">JPA</span>
-                    <span class="skill-tag">Hibernate</span>
-                    <span class="skill-tag">Node.js</span>
-                    <span class="skill-tag">JUnit</span>
-                    <span class="skill-tag">Mockito</span>
+            <div class="skill-card reveal">
+                <h3><span class="ico"><i class="fas fa-diagram-project"></i></span><span data-i18n="skills.arch">Arquitetura</span></h3>
+                <div class="tags">
+                    <span class="tag hl">Microservices</span><span class="tag hl">Event-Driven</span><span class="tag">DDD</span>
+                    <span class="tag">Clean Architecture</span><span class="tag">SOLID</span><span class="tag">Design Patterns</span>
                 </div>
             </div>
-            <div class="skill-category">
-                <h3><i class="fas fa-laptop-code"></i> <span data-i18n="skills.frontend">Front-End</span></h3>
-                <div class="skill-tags">
-                    <span class="skill-tag">React.js</span>
-                    <span class="skill-tag">AngularJS</span>
-                    <span class="skill-tag">HTML/CSS</span>
-                    <span class="skill-tag">jQuery</span>
+            <div class="skill-card reveal">
+                <h3><span class="ico"><i class="fas fa-cloud"></i></span><span data-i18n="skills.cloud">Cloud & DevOps</span></h3>
+                <div class="tags">
+                    <span class="tag hl">Docker</span><span class="tag hl">Kubernetes</span><span class="tag">Azure</span><span class="tag">GCP</span>
+                    <span class="tag">AWS</span><span class="tag">Linux</span><span class="tag">Git</span><span class="tag">GitHub</span><span class="tag">GitLab</span>
                 </div>
             </div>
-            <div class="skill-category">
-                <h3><i class="fas fa-cloud"></i> <span data-i18n="skills.devops">DevOps & Cloud</span></h3>
-                <div class="skill-tags">
-                    <span class="skill-tag">Docker</span>
-                    <span class="skill-tag">Git</span>
-                    <span class="skill-tag">AWS</span>
-                    <span class="skill-tag">CI/CD</span>
+            <div class="skill-card reveal">
+                <h3><span class="ico"><i class="fas fa-database"></i></span><span data-i18n="skills.data">Dados & Mensageria</span></h3>
+                <div class="tags">
+                    <span class="tag hl">PostgreSQL</span><span class="tag hl">RabbitMQ</span><span class="tag">MongoDB</span>
+                    <span class="tag">Redis</span><span class="tag">SQL Server</span><span class="tag">SQL</span>
                 </div>
             </div>
-            <div class="skill-category">
-                <h3><i class="fas fa-sitemap"></i> <span data-i18n="skills.architecture">Arquitetura</span></h3>
-                <div class="skill-tags">
-                    <span class="skill-tag">RESTful APIs</span>
-                    <span class="skill-tag">Microservices</span>
-                    <span class="skill-tag">Clean Architecture</span>
-                    <span class="skill-tag">SOLID</span>
+            <div class="skill-card reveal">
+                <h3><span class="ico"><i class="fas fa-vial-circle-check"></i></span><span data-i18n="skills.quality">Qualidade & Observabilidade</span></h3>
+                <div class="tags">
+                    <span class="tag hl">TDD</span><span class="tag">JUnit</span><span class="tag">Mockito</span>
+                    <span class="tag">Grafana</span><span class="tag">Postman</span><span class="tag">Clean Code</span><span class="tag">Unit & Integration Tests</span>
                 </div>
             </div>
-            <div class="skill-category">
-                <h3><i class="fas fa-vial"></i> <span data-i18n="skills.testing">Testing & Metodologias</span></h3>
-                <div class="skill-tags">
-                    <span class="skill-tag">TDD</span>
-                    <span class="skill-tag">Unit Tests</span>
-                    <span class="skill-tag">Integration Tests</span>
-                    <span class="skill-tag">Agile/Scrum</span>
+            <div class="skill-card wide reveal">
+                <h3><span class="ico"><i class="fas fa-laptop-code"></i></span><span data-i18n="skills.front">Front-end</span></h3>
+                <div class="tags">
+                    <span class="tag hl">React.js</span><span class="tag">TypeScript</span><span class="tag">JavaScript</span>
+                    <span class="tag">AngularJS</span><span class="tag">HTML / CSS</span><span class="tag">jQuery</span><span class="tag">AJAX</span><span class="tag">JSON</span>
+                </div>
+            </div>
+            <div class="skill-card reveal">
+                <h3><span class="ico"><i class="fas fa-people-group"></i></span><span data-i18n="skills.lead">Liderança</span></h3>
+                <div class="tags">
+                    <span class="tag hl">Tech Lead</span><span class="tag" data-i18n="skills.mentor">Mentoria</span><span class="tag">Code Review</span>
+                    <span class="tag">Agile / Scrum</span><span class="tag" data-i18n="skills.pm">Gestão de projetos</span>
                 </div>
             </div>
         </div>
     </div>
 </section>
 
-<section id="experience" class="section experience">
+<!-- ================= EXPERIENCE ================= -->
+<section id="experience" class="section">
     <div class="container">
-        <h2 class="section-title" data-i18n="experience.title">Experiência Profissional</h2>
+        <div class="section-head reveal">
+            <div class="section-kicker">03. <span data-i18n="exp.kicker">trajetória</span></div>
+            <h2 class="section-title" data-i18n="exp.title">Experiência profissional</h2>
+        </div>
+
         <div class="timeline">
-            <div class="timeline-item">
-                <div class="timeline-content">
-                    <div class="job-title" data-i18n="experience.job1.title">Software Engineer / Team Lead</div>
-                    <div class="company">Cingo</div>
-                    <div class="job-period" data-i18n="experience.job1.period">Jan 2023 – Presente | Joinville, Brasil</div>
-                    <div class="job-description">
-                        <div class="achievement" data-i18n="experience.job1.achievement1">Arquitetei e liderei o desenvolvimento end-to-end de um módulo avançado de compressão de imagem, reduzindo custos de armazenamento em mais de 40%</div>
-                        <div class="achievement" data-i18n="experience.job1.achievement2">Entreguei com sucesso mais de 200 projetos específicos do cliente</div>
-                        <div class="achievement" data-i18n="experience.job1.achievement3">Integrei sistema de gestão de aprendizagem (LMS) para instituição educacional com 12.000+ alunos</div>
-                        <div class="achievement" data-i18n="experience.job1.achievement4">Projetei sistema de monitoramento em tempo real que eliminou crashes e elevou satisfação do usuário em 25%</div>
+            <!-- TOTVS -->
+            <div class="job current reveal">
+                <div class="job-card">
+                    <div class="job-top">
+                        <div>
+                            <div class="job-role">Senior Systems Analyst</div>
+                            <div class="job-company">TOTVS <span class="loc">· Joinville, BR</span></div>
+                        </div>
+                        <span class="job-period now" data-i18n="exp.totvs.period">jun 2026 — atual</span>
+                    </div>
+                    <ul>
+                        <li data-i18n="exp.totvs.1">Arquitetura e desenvolvimento de <strong>microsserviços orientados a eventos</strong> altamente escaláveis para aplicações enterprise, com Java 17, 21 e 25 e princípios de DDD.</li>
+                        <li data-i18n="exp.totvs.2">Otimização de performance cloud-native com <strong>Quarkus e Spring Boot</strong>, usando Redis como cache para reduzir latência e consumo de memória.</li>
+                        <li data-i18n="exp.totvs.3">Arquiteturas desacopladas com <strong>RabbitMQ</strong> para comunicação assíncrona, em containers Docker orquestrados por <strong>Kubernetes</strong> em Azure e GCP.</li>
+                        <li data-i18n="exp.totvs.4">Modelagem de dados e armazenamento distribuído com PostgreSQL e MongoDB para transações de alto volume.</li>
+                        <li data-i18n="exp.totvs.5">Observabilidade com Grafana e alto padrão de qualidade com TDD, Clean Architecture e code reviews.</li>
+                        <li data-i18n="exp.totvs.6">Mentoria de engenheiros pleno e júnior e liderança na modernização de sistemas legados para arquiteturas distribuídas.</li>
+                    </ul>
+                    <div class="tags">
+                        <span class="tag">Java 25</span><span class="tag">Quarkus</span><span class="tag">Spring Boot</span><span class="tag">RabbitMQ</span><span class="tag">Kubernetes</span><span class="tag">Azure</span><span class="tag">GCP</span><span class="tag">PostgreSQL</span><span class="tag">MongoDB</span><span class="tag">Redis</span><span class="tag">Grafana</span>
                     </div>
                 </div>
             </div>
-            <div class="timeline-item">
-                <div class="timeline-content">
-                    <div class="job-title" data-i18n="experience.job2.title">Software Engineer</div>
-                    <div class="company">Cingo</div>
-                    <div class="job-period" data-i18n="experience.job2.period">Jan 2022 – Dez 2022 | Joinville, Brasil</div>
-                    <div class="job-description">
-                        <div class="achievement" data-i18n="experience.job2.achievement1">Desenvolvi sistema de controle de tempo em tempo real integrado em quatro plataformas</div>
-                        <div class="achievement" data-i18n="experience.job2.achievement2">Assegurei comunicação entre sistemas através de APIs REST robustas</div>
-                        <div class="achievement" data-i18n="experience.job2.achievement3">Mantive qualidade de código usando JUnit e Mockito</div>
+
+            <!-- CINGO TECH LEAD -->
+            <div class="job reveal">
+                <div class="job-card">
+                    <div class="job-top">
+                        <div>
+                            <div class="job-role">Tech Lead</div>
+                            <div class="job-company">Cingo <span class="loc">· Joinville, BR</span></div>
+                        </div>
+                        <span class="job-period" data-i18n="exp.cingo1.period">jan 2023 — jun 2026</span>
+                    </div>
+                    <ul>
+                        <li data-i18n="exp.cingo1.1">Liderei o desenvolvimento end-to-end de um módulo avançado de <strong>compressão de imagens</strong>, reduzindo custos de armazenamento de mídia em <strong>mais de 40%</strong>.</li>
+                        <li data-i18n="exp.cingo1.2">Gerenciei e entreguei <strong>mais de 200 projetos</strong> sob medida para clientes, do desenvolvimento ao deploy.</li>
+                        <li data-i18n="exp.cingo1.3">Conduzi a integração de um <strong>LMS</strong> para uma instituição de ensino nacional com mais de 12.000 alunos.</li>
+                        <li data-i18n="exp.cingo1.4">Projetei um sistema de health check e monitoramento em tempo real que eliminou crashes e elevou a avaliação dos usuários em <strong>25%</strong>.</li>
+                        <li data-i18n="exp.cingo1.5">Redesenhei fluxos-chave do aplicativo mobile, aumentando a retenção de usuários em <strong>30%</strong>.</li>
+                    </ul>
+                    <div class="tags">
+                        <span class="tag">Java</span><span class="tag">Spring Boot</span><span class="tag">SQL Server</span><span class="tag">Node.js</span><span class="tag">React.js</span><span class="tag">AngularJS</span><span class="tag">Docker</span><span class="tag">AWS</span>
                     </div>
                 </div>
             </div>
-            <div class="timeline-item">
-                <div class="timeline-content">
-                    <div class="job-title" data-i18n="experience.job3.title">Full Stack Developer</div>
-                    <div class="company">Cingo</div>
-                    <div class="job-period" data-i18n="experience.job3.period">Mai 2021 – Dez 2021 | Joinville, Brasil</div>
-                    <div class="job-description">
-                        <div class="achievement" data-i18n="experience.job3.achievement1">Manutenção e debugging de sistemas legados</div>
-                        <div class="achievement" data-i18n="experience.job3.achievement2">Suporte direto aos stakeholders, convertendo necessidades de negócios em funcionalidades</div>
-                        <div class="achievement" data-i18n="experience.job3.achievement3">Refatoração de componentes front-end usando AngularJS e jQuery</div>
+
+            <!-- CINGO SWE -->
+            <div class="job reveal">
+                <div class="job-card">
+                    <div class="job-top">
+                        <div>
+                            <div class="job-role">Software Engineer</div>
+                            <div class="job-company">Cingo <span class="loc">· Joinville, BR</span></div>
+                        </div>
+                        <span class="job-period" data-i18n="exp.cingo2.period">jan 2022 — dez 2022</span>
                     </div>
+                    <ul>
+                        <li data-i18n="exp.cingo2.1">Desenvolvi um sistema de controle de ponto em tempo real integrado a quatro plataformas.</li>
+                        <li data-i18n="exp.cingo2.2">Garanti a comunicação entre sistemas com APIs REST robustas e lógica de backend.</li>
+                        <li data-i18n="exp.cingo2.3">Mantive a qualidade do código com testes em JUnit e Mockito.</li>
+                    </ul>
+                    <div class="tags"><span class="tag">Java</span><span class="tag">REST APIs</span><span class="tag">JUnit</span><span class="tag">Mockito</span></div>
+                </div>
+            </div>
+
+            <!-- CINGO FULL STACK -->
+            <div class="job reveal">
+                <div class="job-card">
+                    <div class="job-top">
+                        <div>
+                            <div class="job-role">Full Stack Developer</div>
+                            <div class="job-company">Cingo <span class="loc">· Joinville, BR</span></div>
+                        </div>
+                        <span class="job-period" data-i18n="exp.cingo3.period">mai 2021 — dez 2021</span>
+                    </div>
+                    <ul>
+                        <li data-i18n="exp.cingo3.1">Manutenção e debugging de sistemas legados.</li>
+                        <li data-i18n="exp.cingo3.2">Suporte direto a stakeholders, transformando necessidades de negócio em funcionalidades.</li>
+                        <li data-i18n="exp.cingo3.3">Refatoração de componentes front-end com AngularJS e jQuery.</li>
+                    </ul>
+                    <div class="tags"><span class="tag">AngularJS</span><span class="tag">jQuery</span><span class="tag">Java</span></div>
+                </div>
+            </div>
+
+            <!-- QUATENUS -->
+            <div class="job reveal">
+                <div class="job-card">
+                    <div class="job-top">
+                        <div>
+                            <div class="job-role">Software Analyst</div>
+                            <div class="job-company">Quatenus <span class="loc">· Joinville, BR</span></div>
+                        </div>
+                        <span class="job-period" data-i18n="exp.quatenus.period">nov 2018 — mar 2021</span>
+                    </div>
+                    <ul>
+                        <li data-i18n="exp.quatenus.1">Implantação pós-venda de software e configurações específicas por cliente.</li>
+                        <li data-i18n="exp.quatenus.2">Documentação e escalonamento de bugs para resolução pela engenharia.</li>
+                        <li data-i18n="exp.quatenus.3">Liderança do onboarding de clientes B2B e suporte contínuo à adoção do software.</li>
+                        <li data-i18n="exp.quatenus.4">Contribuição direta para renovações de contrato por meio de suporte de alta qualidade.</li>
+                    </ul>
                 </div>
             </div>
         </div>
     </div>
 </section>
 
-<section id="contact" class="section contact">
+<!-- ================= EDUCATION ================= -->
+<section id="education" class="section">
     <div class="container">
-        <h2 class="section-title" style="color: white !important; text-align: center;" data-i18n="contact.title">Vamos Trabalhar Juntos</h2>
-        <div style="text-align: center;">
-            <h3 style="color: white; margin-bottom: 1rem;" data-i18n="contact.subtitle">Entre em Contato</h3>
-            <p style="color: white; margin-bottom: 3rem; max-width: 600px; margin-left: auto; margin-right: auto;" data-i18n="contact.description">Estou sempre aberto a discutir novas oportunidades e projetos interessantes. Vamos conversar!</p>
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; max-width: 800px; margin: 0 auto;">
-                <div class="contact-item" style="justify-content: center; text-align: center;">
-                    <i class="fas fa-envelope" style="color: white;"></i>
-                    <div>
-                        <strong style="color: white;">Email</strong><br>
-                        <a href="mailto:juniornatel10@gmail.com" style="color: white;">juniornatel10@gmail.com</a>
-                    </div>
+        <div class="section-head reveal">
+            <div class="section-kicker">04. <span data-i18n="edu.kicker">formação</span></div>
+            <h2 class="section-title" data-i18n="edu.title">Formação & idiomas</h2>
+        </div>
+        <div class="edu-grid">
+            <div class="edu-card reveal">
+                <div class="k" data-i18n="edu.period">2022 — em andamento</div>
+                <h3 data-i18n="edu.degree">Bacharelado em Engenharia de Software</h3>
+                <p>Católica de Santa Catarina · Joinville</p>
+                <p style="margin-top:.8rem" data-i18n="edu.eqf">Nível EQF 6</p>
+            </div>
+            <div class="edu-card reveal">
+                <div class="k" data-i18n="edu.langs">idiomas</div>
+                <div class="lang-row">
+                    <div><div data-i18n="edu.pt">Português</div><div class="bar"><span style="width:100%"></span></div></div>
+                    <span class="lvl" data-i18n="edu.native">Nativo</span>
                 </div>
-                <div class="contact-item" style="justify-content: center; text-align: center;">
-                    <i class="fas fa-phone" style="color: white;"></i>
-                    <div>
-                        <strong style="color: white;" data-i18n="contact.phone">Telefone</strong><br>
-                        <span style="color: white;">+55 47 99615-8373</span>
-                    </div>
-                </div>
-                <div class="contact-item" style="justify-content: center; text-align: center;">
-                    <i class="fas fa-map-marker-alt" style="color: white;"></i>
-                    <div>
-                        <strong style="color: white;" data-i18n="contact.location">Localização</strong><br>
-                        <span style="color: white;" data-i18n="contact.locationValue">Joinville, Brasil</span>
-                    </div>
-                </div>
-                <div class="contact-item" style="justify-content: center; text-align: center;">
-                    <i class="fab fa-linkedin" style="color: white;"></i>
-                    <div>
-                        <strong style="color: white;">LinkedIn</strong><br>
-                        <a href="https://linkedin.com/in/edson-junior-b6998b307" target="_blank" style="color: white;">edson-junior-b6998b307</a>
-                    </div>
+                <div class="lang-row">
+                    <div><div data-i18n="edu.en">Inglês</div><div class="bar"><span style="width:82%"></span></div></div>
+                    <span class="lvl" data-i18n="edu.enLvl">B2 · C1 leitura/escrita</span>
                 </div>
             </div>
         </div>
     </div>
 </section>
+
+<!-- ================= CONTACT ================= -->
+<section id="contact" class="section">
+    <div class="container">
+        <div class="contact-box reveal">
+            <div>
+                <div class="section-kicker">05. <span data-i18n="contact.kicker">contato</span></div>
+                <h2 data-i18n="contact.title">Vamos construir algo juntos?</h2>
+                <p data-i18n="contact.text">Estou aberto a novas oportunidades, projetos e boas conversas sobre arquitetura de software. Respondo rápido por e-mail ou LinkedIn.</p>
+                <a href="mailto:juniornatel10@icloud.com" class="btn btn-primary"><i class="fas fa-envelope"></i><span data-i18n="contact.cta">Enviar e-mail</span></a>
+            </div>
+            <div class="contact-list">
+                <a class="contact-link" href="mailto:juniornatel10@icloud.com">
+                    <i class="fas fa-envelope lead-ico"></i>
+                    <div><div class="k">Email</div><div class="v">juniornatel10@icloud.com</div></div>
+                    <i class="fas fa-arrow-right arrow"></i>
+                </a>
+                <a class="contact-link" href="https://wa.me/5547989085165" target="_blank" rel="noopener">
+                    <i class="fab fa-whatsapp lead-ico"></i>
+                    <div><div class="k" data-i18n="contact.phone">Telefone / WhatsApp</div><div class="v">+55 47 98908-5165</div></div>
+                    <i class="fas fa-arrow-right arrow"></i>
+                </a>
+                <a class="contact-link" href="https://linkedin.com/in/edson-junior-b6998b307" target="_blank" rel="noopener">
+                    <i class="fab fa-linkedin-in lead-ico"></i>
+                    <div><div class="k">LinkedIn</div><div class="v">in/edson-junior-b6998b307</div></div>
+                    <i class="fas fa-arrow-right arrow"></i>
+                </a>
+                <a class="contact-link" href="https://github.com/edsonnjuniorr" target="_blank" rel="noopener">
+                    <i class="fab fa-github lead-ico"></i>
+                    <div><div class="k">GitHub</div><div class="v">@edsonnjuniorr</div></div>
+                    <i class="fas fa-arrow-right arrow"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="container">
+        <span>© <span id="year">2026</span> Edson Junior</span>
+    </div>
+</footer>
 
 <script>
-    // Translations
-    const translations = {
-        'pt-BR': {
-            'nav.home': 'Home',
-            'nav.about': 'Sobre',
-            'nav.skills': 'Skills',
-            'nav.experience': 'Experiência',
-            'nav.contact': 'Contato',
-            'hero.subtitle': 'Software Engineer | Tech Lead | Java & Cloud Specialist',
-            'hero.description': 'Engenheiro de Software com 5+ anos transformando ideias em soluções escaláveis. Especialista em arquiteturas Java e liderança técnica.',
-            'hero.contactBtn': 'Entre em Contato',
-            'hero.githubBtn': 'Ver GitHub',
-            'about.title': 'Sobre Mim',
-            'about.stats.years': 'Anos Desenvolvendo',
-            'about.stats.projects': 'Projetos Entregues',
-            'about.stats.lives': 'Vidas Impactadas',
-            'about.stats.improvement': 'Melhoria UX',
-            'about.subtitle': 'Desenvolvedor apaixonado por tecnologia e inovação',
-            'about.text1': 'Sou um Engenheiro de Software orientado a resultados com mais de 5 anos de experiência em desenvolvimento backend e full stack, especializado em soluções baseadas em Java e arquiteturas de sistemas escaláveis.',
-            'about.text2': 'Reconhecido por liderar projetos de alto impacto, entregar recursos críticos para a missão e melhorar a confiabilidade, desempenho e engajamento do usuário do sistema em diversos setores.',
-            'about.text3': 'Forte experiência no ecossistema Java (Java 8–17, Spring Boot, Hibernate, JPA), com experiência prática na construção de APIs RESTful, microsserviços e aplicações cloud-native usando Docker e AWS.',
-            'skills.title': 'Competências Técnicas',
-            'skills.languages': 'Linguagens',
-            'skills.frameworks': 'Frameworks & Backend',
-            'skills.frontend': 'Front-End',
-            'skills.devops': 'DevOps & Cloud',
-            'skills.architecture': 'Arquitetura',
-            'skills.testing': 'Testing & Metodologias',
-            'experience.title': 'Experiência Profissional',
-            'experience.job1.title': 'Software Engineer / Team Lead',
-            'experience.job1.period': 'Jan 2023 – Presente | Joinville, Brasil',
-            'experience.job1.achievement1': 'Arquitetei e liderei o desenvolvimento end-to-end de um módulo avançado de compressão de imagem, reduzindo custos de armazenamento em mais de 40%',
-            'experience.job1.achievement2': 'Entreguei com sucesso mais de 200 projetos específicos do cliente',
-            'experience.job1.achievement3': 'Integrei sistema de gestão de aprendizagem (LMS) para instituição educacional com 12.000+ alunos',
-            'experience.job1.achievement4': 'Projetei sistema de monitoramento em tempo real que eliminou crashes e elevou satisfação do usuário em 25%',
-            'experience.job2.title': 'Software Engineer',
-            'experience.job2.period': 'Jan 2022 – Dez 2022 | Joinville, Brasil',
-            'experience.job2.achievement1': 'Desenvolvi sistema de controle de tempo em tempo real integrado em quatro plataformas',
-            'experience.job2.achievement2': 'Assegurei comunicação entre sistemas através de APIs REST robustas',
-            'experience.job2.achievement3': 'Mantive qualidade de código usando JUnit e Mockito',
-            'experience.job3.title': 'Full Stack Developer',
-            'experience.job3.period': 'Mai 2021 – Dez 2021 | Joinville, Brasil',
-            'experience.job3.achievement1': 'Manutenção e debugging de sistemas legados',
-            'experience.job3.achievement2': 'Suporte direto aos stakeholders, convertendo necessidades de negócios em funcionalidades',
-            'experience.job3.achievement3': 'Refatoração de componentes front-end usando AngularJS e jQuery',
-            'contact.title': 'Vamos Trabalhar Juntos',
-            'contact.subtitle': 'Entre em Contato',
-            'contact.description': 'Estou sempre aberto a discutir novas oportunidades e projetos interessantes. Vamos conversar!',
-            'contact.phone': 'Telefone',
-            'contact.location': 'Localização',
-            'contact.locationValue': 'Joinville, Brasil'
-        },
-        'en-US': {
-            'nav.home': 'Home',
-            'nav.about': 'About',
-            'nav.skills': 'Skills',
-            'nav.experience': 'Experience',
-            'nav.contact': 'Contact',
-            'hero.subtitle': 'Software Engineer | Tech Lead | Java & Cloud Specialist',
-            'hero.description': 'Software Engineer with 5+ years transforming ideas into scalable solutions. Specialist in Java architectures and technical leadership.',
-            'hero.contactBtn': 'Get in Touch',
-            'hero.githubBtn': 'View GitHub',
-            'about.title': 'About Me',
-            'about.stats.years': 'Years Developing',
-            'about.stats.projects': 'Projects Delivered',
-            'about.stats.lives': 'Lives Impacted',
-            'about.stats.improvement': 'UX Improvement',
-            'about.subtitle': 'Developer passionate about technology and innovation',
-            'about.text1': 'I am a results-oriented Software Engineer with over 5 years of experience in backend and full stack development, specializing in Java-based solutions and scalable system architectures.',
-            'about.text2': 'Recognized for leading high-impact projects, delivering mission-critical features, and improving system reliability, performance, and user engagement across various industries.',
-            'about.text3': 'Strong experience in the Java ecosystem (Java 8–17, Spring Boot, Hibernate, JPA), with hands-on experience building RESTful APIs, microservices, and cloud-native applications using Docker and AWS.',
-            'skills.title': 'Technical Skills',
-            'skills.languages': 'Languages',
-            'skills.frameworks': 'Frameworks & Backend',
-            'skills.frontend': 'Front-End',
-            'skills.devops': 'DevOps & Cloud',
-            'skills.architecture': 'Architecture',
-            'skills.testing': 'Testing & Methodologies',
-            'experience.title': 'Professional Experience',
-            'experience.job1.title': 'Software Engineer / Team Lead',
-            'experience.job1.period': 'Jan 2023 – Present | Joinville, Brazil',
-            'experience.job1.achievement1': 'Architected and led the end-to-end development of an advanced image compression module, reducing storage costs by over 40%',
-            'experience.job1.achievement2': 'Successfully delivered over 200 client-specific projects',
-            'experience.job1.achievement3': 'Integrated learning management system (LMS) for educational institution with 12,000+ students',
-            'experience.job1.achievement4': 'Designed real-time monitoring system that eliminated crashes and increased user satisfaction by 25%',
-            'experience.job2.title': 'Software Engineer',
-            'experience.job2.period': 'Jan 2022 – Dec 2022 | Joinville, Brazil',
-            'experience.job2.achievement1': 'Developed real-time time control system integrated across four platforms',
-            'experience.job2.achievement2': 'Ensured inter-system communication through robust REST APIs',
-            'experience.job2.achievement3': 'Maintained code quality using JUnit and Mockito',
-            'experience.job3.title': 'Full Stack Developer',
-            'experience.job3.period': 'May 2021 – Dec 2021 | Joinville, Brazil',
-            'experience.job3.achievement1': 'Maintenance and debugging of legacy systems',
-            'experience.job3.achievement2': 'Direct support to stakeholders, converting business needs into features',
-            'experience.job3.achievement3': 'Refactoring front-end components using AngularJS and jQuery',
-            'contact.title': 'Let\'s Work Together',
-            'contact.subtitle': 'Get in Touch',
-            'contact.description': 'I\'m always open to discussing new opportunities and interesting projects. Let\'s chat!',
-            'contact.phone': 'Phone',
-            'contact.location': 'Location',
-            'contact.locationValue': 'Joinville, Brazil'
-        }
+    // ---------- i18n (PT is the markup default; EN overrides) ----------
+    const en = {
+        'nav.about': 'About', 'nav.skills': 'Skills', 'nav.experience': 'Experience', 'nav.education': 'Education', 'nav.contact': 'Contact',
+        'hero.eyebrow': 'Senior Systems Analyst @ TOTVS',
+        'hero.lead': 'Software Engineer with <strong>6+ years</strong> building scalable backend systems. Specialized in the <strong>Java</strong> ecosystem, event-driven microservices and <strong>cloud-native</strong> architectures.',
+        'hero.cta1': "Let's talk",
+        'hero.location': 'Joinville, Brazil',
+        'hero.eu': 'European work authorization',
+        'hero.english': 'Advanced English',
+        'stats.years': 'years of experience',
+        'stats.projects': 'client projects delivered',
+        'stats.storage': 'reduction in storage costs',
+        'stats.students': 'students reached through LMS integration',
+        'about.kicker': 'about me',
+        'about.title': 'Clean code, systems that scale.',
+        'about.p1': 'I\'m a results-driven Software Engineer with over 6 years of experience in <strong>backend and full stack</strong> development. Currently at <strong>TOTVS</strong>, I architect and build event-driven microservices for enterprise applications, guided by <strong>Domain-Driven Design</strong> and Clean Architecture.',
+        'about.p2': 'I have strong expertise in the Java ecosystem (Java 8 to 25, Spring Boot, Quarkus, Hibernate, JPA) and hands-on experience with asynchronous messaging, containers and orchestration across multi-cloud environments (<strong>Azure, GCP and AWS</strong>).',
+        'about.p3': 'As a Tech Lead I delivered more than 200 projects, mentored developers and shipped mission-critical features that cut costs and increased user retention. I apply TDD, SOLID principles and design patterns to keep code maintainable for the long run.',
+        'about.now': 'Currently',
+        'about.edu': 'Education',
+        'about.eduVal': 'Software Engineering <small>Católica de Santa Catarina</small>',
+        'about.permit': 'Work authorization',
+        'about.permitVal': 'Poland, Spain, Malta, Germany, Netherlands and Estonia',
+        'about.langs': 'Languages',
+        'about.langsVal': 'Portuguese (native) · English (B2–C1)',
+        'skills.kicker': 'stack',
+        'skills.title': 'Technical skills',
+        'skills.sub': 'The tools and practices I use every day to build reliable distributed systems.',
+        'skills.backend': 'Backend & Java Ecosystem',
+        'skills.arch': 'Architecture',
+        'skills.cloud': 'Cloud & DevOps',
+        'skills.data': 'Data & Messaging',
+        'skills.quality': 'Quality & Observability',
+        'skills.front': 'Front-end',
+        'skills.lead': 'Leadership', 'skills.mentor': 'Mentoring', 'skills.pm': 'Project management',
+        'exp.kicker': 'career',
+        'exp.title': 'Professional experience',
+        'exp.totvs.period': 'jun 2026 — present',
+        'exp.totvs.1': 'Architecting and developing highly scalable, <strong>event-driven microservices</strong> for enterprise applications with Java 17, 21 and 25, guided by DDD principles.',
+        'exp.totvs.2': 'Driving cloud-native performance optimization with <strong>Quarkus and Spring Boot</strong>, using Redis caching to reduce latency and memory footprint.',
+        'exp.totvs.3': 'Designing decoupled architectures with <strong>RabbitMQ</strong> for async communication, on Docker containers orchestrated by <strong>Kubernetes</strong> across Azure and GCP.',
+        'exp.totvs.4': 'Managing complex data modeling and distributed storage with PostgreSQL and MongoDB for high-volume transactions.',
+        'exp.totvs.5': 'Ensuring observability with Grafana and high code quality through TDD, Clean Architecture and peer reviews.',
+        'exp.totvs.6': 'Mentoring mid-level and junior engineers and leading the modernization of legacy systems into distributed architectures.',
+        'exp.cingo1.period': 'jan 2023 — jun 2026',
+        'exp.cingo1.1': 'Led the end-to-end development of an advanced <strong>image compression</strong> module, cutting media storage costs by <strong>over 40%</strong>.',
+        'exp.cingo1.2': 'Managed and delivered <strong>200+ client-specific projects</strong>, from feature development to deployment.',
+        'exp.cingo1.3': 'Spearheaded the <strong>LMS</strong> integration for a national educational institution with 12,000+ students.',
+        'exp.cingo1.4': 'Designed a real-time health check and monitoring system that eliminated crashes and improved user ratings by <strong>25%</strong>.',
+        'exp.cingo1.5': 'Redesigned key mobile app flows, increasing user retention by <strong>30%</strong>.',
+        'exp.cingo2.period': 'jan 2022 — dec 2022',
+        'exp.cingo2.1': 'Developed a real-time employee time tracking system integrated across four platforms.',
+        'exp.cingo2.2': 'Ensured cross-system communication through robust REST APIs and backend logic.',
+        'exp.cingo2.3': 'Maintained code quality using JUnit and Mockito.',
+        'exp.cingo3.period': 'may 2021 — dec 2021',
+        'exp.cingo3.1': 'Maintenance and debugging of legacy systems.',
+        'exp.cingo3.2': 'Direct support to stakeholders, turning business needs into features.',
+        'exp.cingo3.3': 'Refactored front-end components using AngularJS and jQuery.',
+        'exp.quatenus.period': 'nov 2018 — mar 2021',
+        'exp.quatenus.1': 'Post-sales software implementation and client-specific configuration.',
+        'exp.quatenus.2': 'Documented and escalated software bugs for engineering resolution.',
+        'exp.quatenus.3': 'Led B2B client onboarding and continuous support for software adoption.',
+        'exp.quatenus.4': 'Drove contract renewals through high-quality support and engagement.',
+        'edu.kicker': 'education',
+        'edu.title': 'Education & languages',
+        'edu.period': '2022 — in progress',
+        'edu.degree': "Bachelor's in Software Engineering",
+        'edu.eqf': 'EQF level 6',
+        'edu.langs': 'languages',
+        'edu.pt': 'Portuguese', 'edu.native': 'Native',
+        'edu.en': 'English', 'edu.enLvl': 'B2 · C1 reading/writing',
+        'contact.kicker': 'contact',
+        'contact.title': "Let's build something together?",
+        'contact.text': "I'm open to new opportunities, projects and good conversations about software architecture. I reply quickly by email or LinkedIn.",
+        'contact.cta': 'Send an email',
+        'contact.phone': 'Phone / WhatsApp'
     };
 
-    let currentLanguage = 'pt-BR';
+    const nodes = document.querySelectorAll('[data-i18n]');
+    const pt = {};
+    nodes.forEach(el => { pt[el.dataset.i18n] = el.innerHTML; });
 
-    function toggleLanguage() {
-        currentLanguage = currentLanguage === 'pt-BR' ? 'en-US' : 'pt-BR';
-        document.documentElement.lang = currentLanguage;
-        document.getElementById('langBtn').textContent = currentLanguage === 'pt-BR' ? 'EN' : 'PT';
-        updateTranslations();
-    }
-
-    function updateTranslations() {
-        const elements = document.querySelectorAll('[data-i18n]');
-        elements.forEach(element => {
-            const key = element.getAttribute('data-i18n');
-            if (translations[currentLanguage][key]) {
-                element.textContent = translations[currentLanguage][key];
-            }
-        });
-    }
-
-    // Smooth scrolling
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener('click', function (e) {
-            e.preventDefault();
-            const target = document.querySelector(this.getAttribute('href'));
-            if (target) {
-                target.scrollIntoView({
-                    behavior: 'smooth',
-                    block: 'start'
-                });
-            }
-        });
-    });
-
-    // Navbar scroll effect
-    window.addEventListener('scroll', () => {
-        const navbar = document.querySelector('.navbar');
-        if (window.scrollY > 50) {
-            navbar.style.background = 'rgba(255, 255, 255, 0.98)';
-            navbar.style.boxShadow = '0 2px 20px rgba(0,0,0,0.1)';
-        } else {
-            navbar.style.background = 'rgba(255, 255, 255, 0.95)';
-            navbar.style.boxShadow = 'none';
-        }
-    });
-
-    // Intersection Observer for animations
-    const observerOptions = {
-        threshold: 0.1,
-        rootMargin: '0px 0px -50px 0px'
+    const roles = {
+        'pt-BR': ['Senior Software Engineer', 'Java & Cloud Specialist', 'Arquiteto de Microsserviços', 'Ex-Tech Lead'],
+        'en-US': ['Senior Software Engineer', 'Java & Cloud Specialist', 'Microservices Architect', 'Former Tech Lead']
     };
 
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.style.animation = 'fadeInUp 0.6s ease forwards';
-            }
+    let lang = localStorage.getItem('lang') || (navigator.language && !navigator.language.startsWith('pt') ? 'en-US' : 'pt-BR');
+
+    function applyLang() {
+        const dict = lang === 'en-US' ? en : pt;
+        nodes.forEach(el => { const k = el.dataset.i18n; if (dict[k] !== undefined) el.innerHTML = dict[k]; });
+        document.documentElement.lang = lang;
+        document.getElementById('langLabel').textContent = lang === 'pt-BR' ? 'EN' : 'PT';
+        try { localStorage.setItem('lang', lang); } catch (e) {}
+    }
+    document.getElementById('langBtn').addEventListener('click', () => {
+        lang = lang === 'pt-BR' ? 'en-US' : 'pt-BR';
+        applyLang();
+    });
+    applyLang();
+
+    // ---------- typing role ----------
+    const typed = document.getElementById('typed');
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!reduce) {
+        let r = 0, c = 0, deleting = false;
+        (function tick() {
+            const list = roles[lang];
+            const word = list[r % list.length];
+            typed.textContent = word.slice(0, c);
+            if (!deleting && c < word.length) { c++; setTimeout(tick, 70); }
+            else if (!deleting) { deleting = true; setTimeout(tick, 1800); }
+            else if (c > 0) { c--; setTimeout(tick, 35); }
+            else { deleting = false; r++; setTimeout(tick, 300); }
+        })();
+    }
+
+    // ---------- nav ----------
+    const navbar = document.getElementById('navbar');
+    const navLinks = document.getElementById('navLinks');
+    const toggle = document.getElementById('menuToggle');
+    window.addEventListener('scroll', () => navbar.classList.toggle('scrolled', window.scrollY > 20), { passive: true });
+    toggle.addEventListener('click', () => {
+        const open = navLinks.classList.toggle('open');
+        navbar.classList.toggle('menu-open', open);
+        toggle.innerHTML = open ? '<i class="fas fa-xmark"></i>' : '<i class="fas fa-bars"></i>';
+    });
+    navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+        navLinks.classList.remove('open'); navbar.classList.remove('menu-open');
+        toggle.innerHTML = '<i class="fas fa-bars"></i>';
+    }));
+
+    // active section highlight
+    const links = [...navLinks.querySelectorAll('a[href^="#"]')];
+    const spy = new IntersectionObserver(entries => {
+        entries.forEach(e => {
+            if (e.isIntersecting) links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + e.target.id));
         });
-    }, observerOptions);
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    document.querySelectorAll('section[id]').forEach(s => spy.observe(s));
 
-    document.querySelectorAll('.timeline-item').forEach((item, index) => {
-        item.style.animationDelay = `${index * 0.2}s`;
-        observer.observe(item);
-    });
+    // ---------- reveal ----------
+    const io = new IntersectionObserver(entries => {
+        entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
-    document.querySelectorAll('.skill-category').forEach((item, index) => {
-        item.style.opacity = '0';
-        item.style.transform = 'translateY(30px)';
-        item.style.transition = 'all 0.6s ease';
-        item.style.transitionDelay = `${index * 0.1}s`;
-        observer.observe(item);
-    });
-
-    const skillObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.style.opacity = '1';
-                entry.target.style.transform = 'translateY(0)';
-            }
-        });
-    }, observerOptions);
-
-    document.querySelectorAll('.skill-category').forEach(item => {
-        skillObserver.observe(item);
-    });
-
-    // Typing effect
-    function typeWriter(element, text, speed = 100) {
-        let i = 0;
-        element.innerHTML = '';
-
-        function type() {
-            if (i < text.length) {
-                element.innerHTML += text.charAt(i);
-                i++;
-                setTimeout(type, speed);
-            }
-        }
-
-        type();
-    }
-
-    window.addEventListener('load', () => {
-        setTimeout(() => {
-            const heroTitle = document.querySelector('.hero-text h1');
-            typeWriter(heroTitle, 'Edson Junior', 150);
-        }, 1000);
-    });
-
-    // Scroll progress bar
-    function updateScrollProgress() {
-        const scrolled = window.pageYOffset;
-        const maxHeight = document.documentElement.scrollHeight - window.innerHeight;
-        const progress = (scrolled / maxHeight) * 100;
-
-        let progressBar = document.querySelector('.scroll-progress');
-        if (!progressBar) {
-            progressBar = document.createElement('div');
-            progressBar.className = 'scroll-progress';
-            progressBar.style.cssText = `
-                    position: fixed;
-                    top: 0;
-                    left: 0;
-                    width: ${progress}%;
-                    height: 3px;
-                    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-                    z-index: 9999;
-                    transition: width 0.1s ease;
-                `;
-            document.body.appendChild(progressBar);
-        } else {
-            progressBar.style.width = progress + '%';
-        }
-    }
-
-    window.addEventListener('scroll', updateScrollProgress);
-
-    // Mobile menu
-    function createMobileMenu() {
-        const navbar = document.querySelector('.nav-container');
-        const navLinks = document.querySelector('.nav-links');
-
-        if (window.innerWidth <= 768) {
-            let menuToggle = document.querySelector('.menu-toggle');
-            if (!menuToggle) {
-                menuToggle = document.createElement('button');
-                menuToggle.className = 'menu-toggle';
-                menuToggle.innerHTML = '<i class="fas fa-bars"></i>';
-                menuToggle.style.cssText = `
-                        background: none;
-                        border: none;
-                        font-size: 1.5rem;
-                        color: var(--text-dark);
-                        cursor: pointer;
-                        display: block;
-                    `;
-                navbar.appendChild(menuToggle);
-
-                menuToggle.addEventListener('click', () => {
-                    navLinks.classList.toggle('mobile-open');
-                });
-            }
-
-            if (!navLinks.classList.contains('mobile-styled')) {
-                navLinks.style.cssText = `
-                        position: absolute;
-                        top: 100%;
-                        left: 0;
-                        right: 0;
-                        background: white;
-                        flex-direction: column;
-                        padding: 1rem;
-                        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-                        transform: translateY(-100%);
-                        opacity: 0;
-                        visibility: hidden;
-                        transition: all 0.3s ease;
-                    `;
-                navLinks.classList.add('mobile-styled');
-            }
-        }
-    }
-
-    const mobileStyles = document.createElement('style');
-    mobileStyles.textContent = `
-            .nav-links.mobile-open {
-                transform: translateY(0) !important;
-                opacity: 1 !important;
-                visibility: visible !important;
-            }
-
-            @media (max-width: 768px) {
-                .menu-toggle {
-                    display: block !important;
-                }
-            }
-
-            @media (min-width: 769px) {
-                .menu-toggle {
-                    display: none !important;
-                }
-                .nav-links {
-                    position: static !important;
-                    flex-direction: row !important;
-                    background: none !important;
-                    transform: none !important;
-                    opacity: 1 !important;
-                    visibility: visible !important;
-                    box-shadow: none !important;
-                }
-            }
-        `;
-    document.head.appendChild(mobileStyles);
-
-    window.addEventListener('resize', createMobileMenu);
-    createMobileMenu();
-
-    // Particles animation
-    function createParticles() {
-        const hero = document.querySelector('.hero');
-        const particlesContainer = document.createElement('div');
-        particlesContainer.className = 'particles';
-        particlesContainer.style.cssText = `
-                position: absolute;
-                top: 0;
-                left: 0;
-                width: 100%;
-                height: 100%;
-                overflow: hidden;
-                pointer-events: none;
-                z-index: 1;
-            `;
-
-        for (let i = 0; i < 50; i++) {
-            const particle = document.createElement('div');
-            particle.style.cssText = `
-                    position: absolute;
-                    width: 2px;
-                    height: 2px;
-                    background: rgba(255, 255, 255, 0.5);
-                    border-radius: 50%;
-                    animation: float ${5 + Math.random() * 10}s infinite ease-in-out;
-                    left: ${Math.random() * 100}%;
-                    top: ${Math.random() * 100}%;
-                    animation-delay: ${Math.random() * 5}s;
-                `;
-            particlesContainer.appendChild(particle);
-        }
-
-        hero.insertBefore(particlesContainer, hero.firstChild);
-    }
-
-    const particleStyles = document.createElement('style');
-    particleStyles.textContent = `
-            @keyframes float {
-                0%, 100% { transform: translateY(0px) rotate(0deg); opacity: 0; }
-                50% { transform: translateY(-20px) rotate(180deg); opacity: 1; }
-            }
-        `;
-    document.head.appendChild(particleStyles);
-
-    createParticles();
-
-    // Section animations
-    const sectionObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.style.opacity = '1';
-                entry.target.style.transform = 'translateY(0)';
-            }
-        });
-    }, { threshold: 0.1 });
-
-    document.querySelectorAll('.section').forEach(section => {
-        section.style.opacity = '0';
-        section.style.transform = 'translateY(30px)';
-        section.style.transition = 'all 0.8s ease';
-        sectionObserver.observe(section);
-    });
+    document.getElementById('year').textContent = new Date().getFullYear();
 </script>
 </body>
 </html>
